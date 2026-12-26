@@ -31,30 +31,26 @@ const index = () => {
 
   return (
     <div id="team" className="py-[50px]">
-      <h1
+      <h2
         className="font-[400] text-[40px] lg:text-[48px]  tracking-[0] text-center mx-auto mb-[50px]"
         id="faustina-font"
       >
         {teamHeading(siteConfig.name)}
-      </h1>
+      </h2>
 
       {isPending('team') && team.length === 0 && (
-        <p className="text-center italic text-gray-600">{PENDING_TEXT}</p>
-      )}
-      <div className="w-[90%] mx-auto py-[40px]">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  items-stretch justify-center mb-[50px] gap-[30px]">
-          {topRow.map((member) => (
-            <TeamMemberCard
-              key={member.name}
-              name={member.name}
-              role={member.role}
-              linkedinUrl={member.linkedinUrl}
-            />
-          ))}
+        <div className="aria-font mx-auto max-w-[640px] px-5 text-center text-[17px]">
+          <p>
+            The committee&apos;s officers will be named here once they&apos;ve said yes to being
+            listed.
+          </p>
+          <p className="mt-2 italic text-gray-600">{PENDING_TEXT}</p>
         </div>
-        {bottomRow.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 items-center justify-center mt-[40px] gap-[30px]">
-            {bottomRow.map((member) => (
+      )}
+      {team.length > 0 && (
+        <div className="w-[90%] mx-auto py-[40px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  items-stretch justify-center mb-[50px] gap-[30px]">
+            {topRow.map((member) => (
               <TeamMemberCard
                 key={member.name}
                 name={member.name}
@@ -63,8 +59,20 @@ const index = () => {
               />
             ))}
           </div>
-        )}
-      </div>
+          {bottomRow.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 items-center justify-center mt-[40px] gap-[30px]">
+              {bottomRow.map((member) => (
+                <TeamMemberCard
+                  key={member.name}
+                  name={member.name}
+                  role={member.role}
+                  linkedinUrl={member.linkedinUrl}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }

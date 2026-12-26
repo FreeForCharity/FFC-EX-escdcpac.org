@@ -1,5 +1,6 @@
 import './globals.css'
 import Footer from './../components/footer'
+import SiteHeader from './../components/site-header'
 import CookieConsent from './../components/cookie-consent'
 import GoogleTagManager from './../components/google-tag-manager'
 import { siteConfig } from '@/lib/site.config'
@@ -14,7 +15,6 @@ import {
   cinzel,
 } from '@/lib/fonts'
 import { siteMetadata } from '@/lib/siteMetadata'
-import { assetPath } from '@/lib/assetPath'
 import { CONSENT_MODE_BOOTSTRAP } from '@/lib/consent-mode'
 
 export const metadata = siteMetadata
@@ -51,14 +51,6 @@ export default function RootLayout({
         {/* Preconnect to external domains for faster resource loading */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-
-        {/* Preload critical LCP image */}
-        <link
-          rel="preload"
-          as="image"
-          href={assetPath('/Images/figma-hero-img.webp')}
-          fetchPriority="high"
-        />
 
         {/*
           Google Consent Mode v2 defaults. MUST come before <GoogleTagManager />
@@ -102,6 +94,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-to-content">
           Skip to main content
         </a>
+        <SiteHeader />
         {/* <PopupProvider> */}
         {children}
         <Footer />

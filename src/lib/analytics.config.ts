@@ -60,7 +60,8 @@ export const GTM_ID: string = ''
  * TypeScript narrows to the literal `false` and the enabled branch becomes
  * unreachable dead code that no test can exercise.
  */
-export const CHILD_DIRECTED: boolean = false
+// This site is about a preschool, so advertising signals are denied for everyone.
+export const CHILD_DIRECTED: boolean = true
 
 /**
  * TRUE only when this site deliberately runs PERSONALISED advertising —

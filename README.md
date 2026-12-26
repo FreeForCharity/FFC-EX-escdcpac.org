@@ -1,10 +1,20 @@
-# FFC Footer-Only Template
+# escdcpac.org
 
-[![CI - Build and Test](https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template/actions/workflows/ci.yml/badge.svg)](https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/FreeForCharity/FFC-IN-Footer_Only_Template/badge)](https://scorecard.dev/viewer/?uri=github.com/FreeForCharity/FFC-IN-Footer_Only_Template)
+[![CI - Build and Test](https://github.com/FreeForCharity/FFC-EX-escdcpac.org/actions/workflows/ci.yml/badge.svg)](https://github.com/FreeForCharity/FFC-EX-escdcpac.org/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
-A focused Next.js template that gives nonprofit websites a professional footer, legal policy pages, cookie compliance, analytics tracking, and team display -- all the backend formality a charity site needs.
+The website of the Easterseals CDC Parents Advisory Committee, the parents' group at the Easterseals
+child development center in State College, Pennsylvania. Free For Charity provides it at no cost.
+
+| To change                                          | Edit                                                                  |
+| -------------------------------------------------- | --------------------------------------------------------------------- |
+| Committee meetings, events and helpful contacts    | `src/data/committee.ts`                                               |
+| The committee's email, social links and tax status | `src/lib/site.config.ts`                                              |
+| Officers                                           | `src/data/team.ts`                                                    |
+| The words on a page                                | `src/app/<page>/page.tsx`, and `src/app/home-page/` for the home page |
+
+[Where each fact came from](./docs/content-sources.md) lists the sources, and what the committee
+still has to supply. Please never add a child's name or photo.
 
 ## Manage this site
 
@@ -49,6 +59,10 @@ You work in this repository directly, with an AI coding assistant or by hand.
 The help section of [Edit your charity's website](https://ffcadmin.org/site-owner/) explains how
 to reach FFC, including by text message. Please don't post personal details in GitHub issues; this
 repository is public.
+
+# About the template this site is built on
+
+The rest of this file is the FFC Footer-Only Template's own guide. This site adds its own pages to it.
 
 ## Why This Template Exists
 

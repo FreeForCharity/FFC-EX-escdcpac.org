@@ -15,7 +15,7 @@ const LAST_UPDATED = 'August 30, 2026'
 
 export default function CookiePolicy() {
   return (
-    <main id="main-content" className="pt-[140px] pb-[54px]">
+    <main id="main-content" className="pt-[56px] pb-[54px]">
       <div className="py-[27px] w-[90%] md:w-[80%] mx-auto">
         <div className="aria-font">
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">

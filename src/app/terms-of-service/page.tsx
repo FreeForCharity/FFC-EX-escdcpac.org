@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TermsOfService() {
   return (
-    <main id="main-content" className="pt-[130px] pb-[54px]">
+    <main id="main-content" className="pt-[56px] pb-[54px]">
       <div className="py-[27px] w-[90%] md:w-[80%] mx-auto">
         <div className="aria-font">
           {/* Effective Date */}

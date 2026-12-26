@@ -40,12 +40,5 @@ export type HoldingPage = {
   openToOthers: boolean
 }
 
-export const holdingPage: HoldingPage | null = {
-  domain: 'escdcpac.org',
-  originalUser: 'Easterseals CDC Parents Advisory Committee, in State College, Pennsylvania',
-  appliedOn: 'January 2025',
-  originalUse: '',
-  lastSeenWorking: '',
-  archiveUrl: '',
-  openToOthers: false,
-}
+// This group has its own site, so there is no holding notice.
+export const holdingPage: HoldingPage | null = null

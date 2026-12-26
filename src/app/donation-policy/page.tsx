@@ -55,6 +55,13 @@ export default function DonationPolicy() {
             donors can expect from us. It applies to every gift made to {name}, online or offline.
           </p>
 
+          {!siteConfig.donationUrl.trim() && !holdingPage && (
+            <p>
+              This website does not take donations. If {name} accepts a gift another way, this
+              policy applies to it. Gifts made to Easterseals follow Easterseals&apos; own policies.
+            </p>
+          )}
+
           <h2 className={h2}>Tax Deductibility</h2>
           {taxExempt ? (
             <p>

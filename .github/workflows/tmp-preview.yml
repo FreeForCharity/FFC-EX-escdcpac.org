@@ -1,0 +1,47 @@
+name: Temporary preview pictures (removed before merge)
+on:
+  push:
+    branches: ['claude/full-site']
+permissions:
+  contents: read
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: |
+          (pnpm exec serve out -l 3000 &) ; sleep 4
+          cat > shots.mjs <<'JS'
+          import { chromium } from '@playwright/test'
+          import { mkdirSync } from 'node:fs'
+          mkdirSync('shots')
+          const b = await chromium.launch()
+          for (const [n, w, h] of [['phone', 390, 844], ['desktop', 1280, 800]]) {
+            const p = await b.newPage({ viewport: { width: w, height: h } })
+            await p.goto('http://localhost:3000/'); await p.waitForTimeout(1500)
+            await p.screenshot({ path: `shots/${n}-first.jpg`, type: 'jpeg', quality: 60 })
+            await p.getByRole('button', { name: 'Decline All' }).click().catch(() => {})
+            for (const r of ['', 'about', 'get-involved', 'events', 'our-school', 'family-resources', 'contact', 'donation-policy']) {
+              await p.goto('http://localhost:3000/' + r); await p.waitForTimeout(500)
+              await p.screenshot({ path: `shots/${n}-${r || 'home'}.jpg`, type: 'jpeg', quality: 55, fullPage: true })
+            }
+            if (n === 'phone') {
+              await p.goto('http://localhost:3000/'); await p.getByRole('button', { name: 'Menu', exact: true }).click()
+              await p.waitForTimeout(300); await p.screenshot({ path: 'shots/phone-menu.jpg', type: 'jpeg', quality: 60 })
+            }
+          }
+          await b.close()
+          JS
+          node shots.mjs
+          mkdir site && cd out && find . \( -name '*.html' -o -name '*.css' -o -name '*.woff2' \) -print0 | tar czf ../site.tgz --null -T - && cd ..
+          tar czf shots.tgz shots
+          echo "BEGIN-SHOTS"; base64 -w 2000 shots.tgz; echo "END-SHOTS"
+          echo "BEGIN-SITE"; base64 -w 2000 site.tgz; echo "END-SITE"

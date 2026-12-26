@@ -6,10 +6,9 @@ import { pageMetadata } from '@/lib/pageMetadata'
 import ContactDetails from '@/components/policy/ContactDetails'
 import ContactEmail from '@/components/policy/ContactEmail'
 
-// The date this text last changed in substance. It merged the template's two
-// donation policies into this one (FFC footer standard: one donation policy per
-// site, branded to the site's own organization).
-const EFFECTIVE_DATE = 'October 14, 2026'
+// The date this text last changed in substance: it now says that this website
+// takes no donations.
+const EFFECTIVE_DATE = 'December 26, 2026'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Donation Policy',
@@ -92,10 +91,13 @@ export default function DonationPolicy() {
 
           <h2 className={h2}>Gifts We Accept</h2>
           <p>
-            {name} gratefully accepts gifts of money through its donation page and by the other
-            methods it offers. Gifts of securities, real estate, vehicles or other property, and
-            in-kind goods or services are considered case by case: please contact us before making
-            one so we can confirm we are able to accept it.
+            {name} gratefully accepts gifts of money
+            {siteConfig.donationUrl.trim()
+              ? ' through its donation page and by the other methods it offers'
+              : ' by the methods it offers'}
+            . Gifts of securities, real estate, vehicles or other property, and in-kind goods or
+            services are considered case by case: please contact us before making one so we can
+            confirm we are able to accept it.
           </p>
           <p>
             {name} may decline any gift that does not fit its mission, that it cannot use or manage

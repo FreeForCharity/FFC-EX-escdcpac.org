@@ -44,7 +44,7 @@ export const commitments = [
   },
   {
     title: 'Raise funds',
-    text: 'We raise money in support of the child development center.',
+    text: 'Our third commitment is raising money for the center that looks after our children.',
   },
 ] as const
 

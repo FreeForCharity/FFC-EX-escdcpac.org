@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { testConfig } from './test.config'
+import { CHILD_DIRECTED } from '../src/lib/analytics.config'
 
 /**
  * Cookie Consent Tests
@@ -339,6 +340,31 @@ test('an advertising opt-out reaches another open tab without navigation', async
     .click()
   const other = await context.newPage()
   await other.goto('/', { waitUntil: 'domcontentloaded' })
+
+  // A child-directed site has nothing to opt out of: advertising stays denied
+  // in every tab, even for a visitor who just accepted everything.
+  if (CHILD_DIRECTED) {
+    for (const tab of [page, other]) {
+      await expect(tab.getByTestId('sale-share-opted-out')).toBeVisible()
+      await expect(tab.getByTestId('sale-share-opt-out')).toHaveCount(0)
+      const granted = await tab.evaluate(() =>
+        window.dataLayer
+          .map((entry) => Array.from(entry as unknown as ArrayLike<unknown>))
+          .some(
+            (entry) =>
+              entry[0] === 'consent' &&
+              entry[1] === 'update' &&
+              Object.entries((entry[2] ?? {}) as Record<string, string>).some(
+                ([signal, value]) => signal.startsWith('ad_') && value === 'granted'
+              )
+          )
+      )
+      expect(granted).toBe(false)
+    }
+    await other.close()
+    return
+  }
+
   await expect(other.getByTestId('sale-share-opt-out')).toBeVisible()
   await context.addCookies([{ name: '_fbp', value: 'previous-ad-cookie', url: other.url() }])
   await page.getByTestId('sale-share-opt-out').click()

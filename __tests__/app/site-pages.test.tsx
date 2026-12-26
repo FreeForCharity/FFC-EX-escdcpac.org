@@ -60,6 +60,11 @@ describe.each(pages)('the page at %s', (_path, PageComponent) => {
   })
 })
 
+it('denies advertising signals, because the site is about a preschool', () => {
+  const own = jest.requireActual('../../src/lib/analytics.config') as { CHILD_DIRECTED: boolean }
+  expect(own.CHILD_DIRECTED).toBe(true)
+})
+
 describe('the site header', () => {
   it('links every page in the menu, and each one is in the sitemap', () => {
     render(<SiteHeader />)

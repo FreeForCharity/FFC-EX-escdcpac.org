@@ -18,3 +18,12 @@ console.error = (...args) => {
   }
   originalError(...args)
 }
+
+// This site sets CHILD_DIRECTED, which denies every advertising signal. The
+// template's consent suites test what the library does with it off, so they get
+// the template's value here. consent-knobs.test.ts covers it on, and
+// site-pages.test.tsx checks this site's own setting.
+jest.mock('./src/lib/analytics.config', () => ({
+  ...jest.requireActual('./src/lib/analytics.config'),
+  CHILD_DIRECTED: false,
+}))

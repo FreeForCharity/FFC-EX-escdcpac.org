@@ -18,7 +18,7 @@ jobs:
       - run: pnpm run build
       - run: pnpm exec playwright install --with-deps chromium
       - run: |
-          (pnpm exec serve out -l 3000 &) ; sleep 4
+          (pnpm exec serve out -l 3000 >/dev/null 2>&1 </dev/null &) ; sleep 4
           cat > shots.mjs <<'JS'
           import { chromium } from '@playwright/test'
           import { mkdirSync } from 'node:fs'
@@ -43,5 +43,6 @@ jobs:
           node shots.mjs
           mkdir site && cd out && find . \( -name '*.html' -o -name '*.css' -o -name '*.woff2' \) -print0 | tar czf ../site.tgz --null -T - && cd ..
           tar czf shots.tgz shots
+      - run: |
           echo "BEGIN-SHOTS"; base64 -w 2000 shots.tgz; echo "END-SHOTS"
           echo "BEGIN-SITE"; base64 -w 2000 site.tgz; echo "END-SITE"

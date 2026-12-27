@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main id="main-content" className="pt-[130px] pb-[54px]">
+    <main id="main-content" className="pt-[56px] pb-[54px]">
       <div className="py-[27px] w-[90%] md:w-[80%] mx-auto">
         <div className="lato-font border-t-[5px] border-[#0073e6] pt-[25px]">
           <p className="text-[14px] font-[700] tracking-[2px] text-[#0073e6] uppercase mb-[10px]">

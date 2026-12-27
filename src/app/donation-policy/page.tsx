@@ -1,15 +1,14 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { holdingPage } from '@/data/holding-page'
-import { siteConfig } from '@/lib/site.config'
+import { isPending, siteConfig } from '@/lib/site.config'
 import { pageMetadata } from '@/lib/pageMetadata'
 import ContactDetails from '@/components/policy/ContactDetails'
 import ContactEmail from '@/components/policy/ContactEmail'
 
-// The date this text last changed in substance. It merged the template's two
-// donation policies into this one (FFC footer standard: one donation policy per
-// site, branded to the site's own organization).
-const EFFECTIVE_DATE = 'October 14, 2026'
+// The date this text last changed in substance: it now says that this website
+// takes no donations.
+const EFFECTIVE_DATE = 'December 26, 2026'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Donation Policy',
@@ -34,6 +33,9 @@ export default function DonationPolicy() {
   // A legal claim, made only when siteConfig.taxStatusLabel says the
   // organization holds IRS 501(c)(3) recognition.
   const taxExempt = siteConfig.taxStatusLabel.trim() !== ''
+  // While the EIN is still pending, nobody has confirmed where the group stands
+  // with the IRS, so the page claims neither way.
+  const statusUnconfirmed = holdingPage !== null || isPending('ein')
   // An EIN still awaiting the charity (listed in siteConfig.pending) is empty:
   // leave the parenthetical out rather than render "(EIN: )".
   const ein = siteConfig.ein.trim()
@@ -55,6 +57,13 @@ export default function DonationPolicy() {
             donors can expect from us. It applies to every gift made to {name}, online or offline.
           </p>
 
+          {!siteConfig.donationUrl.trim() && !holdingPage && (
+            <p>
+              This website does not take donations. If {name} accepts a gift another way, this
+              policy applies to it. Gifts made to Easterseals follow Easterseals&apos; own policies.
+            </p>
+          )}
+
           <h2 className={h2}>Tax Deductibility</h2>
           {taxExempt ? (
             <p>
@@ -62,7 +71,7 @@ export default function DonationPolicy() {
               {`${einClause}.`} Donations are tax-deductible to the full extent allowed by law.
               Please consult your own tax advisor about how the law applies to your gift.
             </p>
-          ) : holdingPage ? (
+          ) : statusUnconfirmed ? (
             // Nobody has confirmed the group's status yet, so claim neither way.
             <p>
               {siteConfig.supportedBy.name} has not confirmed {name}&apos;s tax status. Please check
@@ -85,10 +94,13 @@ export default function DonationPolicy() {
 
           <h2 className={h2}>Gifts We Accept</h2>
           <p>
-            {name} gratefully accepts gifts of money through its donation page and by the other
-            methods it offers. Gifts of securities, real estate, vehicles or other property, and
-            in-kind goods or services are considered case by case: please contact us before making
-            one so we can confirm we are able to accept it.
+            {name} gratefully accepts gifts of money
+            {siteConfig.donationUrl.trim()
+              ? ' through its donation page and by the other methods it offers'
+              : ' by the methods it offers'}
+            . Gifts of securities, real estate, vehicles or other property, and in-kind goods or
+            services are considered case by case: please contact us before making one so we can
+            confirm we are able to accept it.
           </p>
           <p>
             {name} may decline any gift that does not fit its mission, that it cannot use or manage

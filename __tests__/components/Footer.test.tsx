@@ -4,7 +4,13 @@ import { axe, toHaveNoViolations } from 'jest-axe'
 import Footer from '../../src/components/footer'
 import RootPage from '../../src/app/page'
 import { routes } from '../../src/app/sitemap'
-import { PENDING_TEXT, isPending, type PendingField, siteConfig } from '../../src/lib/site.config'
+import {
+  HELP_PAGE,
+  PENDING_TEXT,
+  isPending,
+  type PendingField,
+  siteConfig,
+} from '../../src/lib/site.config'
 
 // Extend Jest matchers
 expect.extend(toHaveNoViolations)
@@ -304,15 +310,18 @@ describe('Footer component', () => {
   })
 
   // Donate and Volunteer are always rendered: a configured https page when
-  // there is one, otherwise an email to the charity. Exercised by varying the
-  // config so both branches are tested whatever this fork ships.
+  // there is one, otherwise an email to the charity, otherwise this site's own
+  // page on helping. Exercised by varying the config so every branch is tested
+  // whatever this fork ships.
   describe.each([
     ['Donate', 'donationUrl'],
     ['Volunteer', 'volunteerUrl'],
   ] as const)('the %s quick link', (label, key) => {
     const original = siteConfig[key]
+    const originalEmail = siteConfig.contactEmail
     afterEach(() => {
       siteConfig[key] = original
+      siteConfig.contactEmail = originalEmail
     })
 
     const linkFor = () =>
@@ -336,9 +345,18 @@ describe('Footer component', () => {
       ['a script URL', 'javascript:alert(1)'],
     ])('falls back to emailing the charity when the URL is %s', (_case, value) => {
       siteConfig[key] = value
+      siteConfig.contactEmail = 'committee@example.org'
       render(<Footer />)
       const href = linkFor().getAttribute('href')!
-      expect(href.startsWith(`mailto:${siteConfig.contactEmail}?subject=`)).toBe(true)
+      expect(href.startsWith('mailto:committee@example.org?subject=')).toBe(true)
+      expect(linkFor()).not.toHaveAttribute('target')
+    })
+
+    it('leads to the page on helping when there is no URL and no email', () => {
+      siteConfig[key] = ''
+      siteConfig.contactEmail = ''
+      render(<Footer />)
+      expect(linkFor()).toHaveAttribute('href', HELP_PAGE)
       expect(linkFor()).not.toHaveAttribute('target')
     })
   })

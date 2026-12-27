@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPolicy() {
   return (
-    <main id="main-content" className="pt-[140px] pb-[54px]">
+    <main id="main-content" className="pt-[56px] pb-[54px]">
       <div className="py-[27px] w-[90%] md:w-[80%] mx-auto">
         <div className="aria-font">
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]"></p>

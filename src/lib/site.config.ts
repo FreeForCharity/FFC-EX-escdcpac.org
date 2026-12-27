@@ -208,14 +208,20 @@ export const siteConfig: SiteConfig = {
   donationUrl: '',
   volunteerUrl: '',
   description:
-    'The mission of the ES CDC Parents Advisory Committee (PAC) is to nurture a strong partnership between families, teachers, staff, and the community.',
+    "The parents' committee at the Easterseals child development center in State College, Pennsylvania: how to get involved, what's coming up, and where families can find help.",
   shortDescription:
     'The mission of the ES CDC Parents Advisory Committee (PAC) is to nurture a strong partnership between families, teachers, staff, and the community.',
   // The project address until this repository serves the domain itself (public/CNAME).
   url: 'https://freeforcharity.github.io',
   twitterHandle: '',
   contactEmail: '',
-  keywords: ['nonprofit', 'charity', 'Easterseals CDC Parents Advisory Committee'],
+  keywords: [
+    'Easterseals CDC Parents Advisory Committee',
+    'ES CDC PAC',
+    'parents advisory committee',
+    'State College child development center parents',
+    'State College PA preschool families',
+  ],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [],
@@ -236,8 +242,9 @@ export const siteConfig: SiteConfig = {
     url: 'https://freeforcharity.org',
     hubUrl: 'https://freeforcharity.org/hub/',
   },
-  // Still awaiting the charity; each shows a placeholder until it is filled in.
-  pending: ['email', 'phone', 'ein', 'social', 'team', 'donationUrl', 'volunteerUrl', 'guidestar'],
+  // Still awaiting the committee; each shows a placeholder until it is filled in.
+  // Donate and Volunteer are not listed: both lead to this site's own page (HELP_PAGE).
+  pending: ['email', 'ein', 'social', 'team'],
 }
 
 function configuredBasePath(): string {
@@ -366,14 +373,20 @@ export function mailtoHref(subject?: string): string {
   return subject ? `mailto:${address}?subject=${encodeURIComponent(subject)}` : `mailto:${address}`
 }
 
+/** This site's page on helping and giving. */
+export const HELP_PAGE = '/get-involved'
+
 /**
  * A configured https URL, or a `mailto:` to `contactEmail` with `subject`.
  * Anything that is not an https URL (including a `javascript:` value) falls
  * back to the email, so a bad config can never ship a dangerous or dead link.
+ * While there is no public email either, the link goes to HELP_PAGE rather
+ * than to an email with no address.
  */
 function linkOrEmail(url: string, subject: string): string {
   const trimmed = url.trim()
   if (/^https:\/\/\S+$/i.test(trimmed)) return trimmed
+  if (!siteConfig.contactEmail.trim()) return HELP_PAGE
   return mailtoHref(subject)
 }
 

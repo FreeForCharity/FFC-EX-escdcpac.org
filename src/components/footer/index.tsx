@@ -153,6 +153,12 @@ const Footer: React.FC = () => {
               // the ids the home page really renders, so a dead link added here
               // fails the suite instead of shipping.
               { name: 'Home', href: '/' },
+              { name: 'About the committee', href: '/about' },
+              { name: 'Get involved', href: '/get-involved' },
+              { name: 'Meetings and events', href: '/events' },
+              { name: 'Our school', href: '/our-school' },
+              { name: 'Help for families', href: '/family-resources' },
+              { name: 'Contact', href: '/contact' },
               { name: 'Team', href: '/#team' },
               // Giving and volunteering pathways. Each is a single link, not a
               // page section: the configured URL, or an email to the charity

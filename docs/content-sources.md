@@ -5,10 +5,10 @@ here.
 
 ## The committee
 
-| On the site                                            | Source                                                            |
-| ------------------------------------------------------ | ----------------------------------------------------------------- |
-| Name, town, mission and the three commitments          | The committee's own application to Free For Charity, January 2025 |
-| No 501(c)(3) claim; the policy says not yet recognized | The same application, which gave "pre-501(c)(3)" and no EIN       |
+| On the site                                              | Source                                                            |
+| -------------------------------------------------------- | ----------------------------------------------------------------- |
+| Name, town, mission and the three commitments            | The committee's own application to Free For Charity, January 2025 |
+| No 501(c)(3) claim; the policy says status not confirmed | The same application, which gave "pre-501(c)(3)" and no EIN       |
 
 ## The center
 

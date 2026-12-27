@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { holdingPage } from '@/data/holding-page'
-import { siteConfig } from '@/lib/site.config'
+import { isPending, siteConfig } from '@/lib/site.config'
 import { pageMetadata } from '@/lib/pageMetadata'
 import ContactDetails from '@/components/policy/ContactDetails'
 import ContactEmail from '@/components/policy/ContactEmail'
@@ -33,6 +33,9 @@ export default function DonationPolicy() {
   // A legal claim, made only when siteConfig.taxStatusLabel says the
   // organization holds IRS 501(c)(3) recognition.
   const taxExempt = siteConfig.taxStatusLabel.trim() !== ''
+  // While the EIN is still pending, nobody has confirmed where the group stands
+  // with the IRS, so the page claims neither way.
+  const statusUnconfirmed = holdingPage !== null || isPending('ein')
   // An EIN still awaiting the charity (listed in siteConfig.pending) is empty:
   // leave the parenthetical out rather than render "(EIN: )".
   const ein = siteConfig.ein.trim()
@@ -68,7 +71,7 @@ export default function DonationPolicy() {
               {`${einClause}.`} Donations are tax-deductible to the full extent allowed by law.
               Please consult your own tax advisor about how the law applies to your gift.
             </p>
-          ) : holdingPage ? (
+          ) : statusUnconfirmed ? (
             // Nobody has confirmed the group's status yet, so claim neither way.
             <p>
               {siteConfig.supportedBy.name} has not confirmed {name}&apos;s tax status. Please check

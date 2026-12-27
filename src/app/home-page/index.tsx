@@ -28,8 +28,8 @@ const questions = [
     question: "Who do I call about my child's day, a tour or enrollment?",
     answer: (
       <>
-        The center, at <PhoneLink phone={center.phone} />. The committee can&apos;t see records or
-        make changes for a child.
+        The center, at <PhoneLink phone={center.phone} />. Its staff handle each child&apos;s care,
+        schedule and enrollment.
       </>
     ),
   },

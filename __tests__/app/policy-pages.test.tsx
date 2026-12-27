@@ -88,16 +88,23 @@ describe('Policy page rendering', () => {
     expect(container.textContent).toContain(
       siteConfig.taxStatusLabel.trim()
         ? `${siteConfig.name} is a qualified 501(c)(3) nonprofit organization${einClause}.`
-        : `${siteConfig.name}${einClause} has not yet received IRS recognition`
+        : isPending('ein')
+          ? `has not confirmed ${siteConfig.name}'s tax status`
+          : `${siteConfig.name}${einClause} has not yet received IRS recognition`
     )
   })
 
   // A pending EIN is empty (see siteConfig.pending): the sentence must drop
   // the parenthetical rather than render an empty "(EIN: )".
   it('Donation Policy leaves out an empty EIN', () => {
-    const original = { ein: siteConfig.ein, taxStatusLabel: siteConfig.taxStatusLabel }
+    const original = {
+      ein: siteConfig.ein,
+      taxStatusLabel: siteConfig.taxStatusLabel,
+      pending: siteConfig.pending,
+    }
     try {
       siteConfig.ein = ''
+      siteConfig.pending = []
       for (const taxStatusLabel of ['a US 501c3 Non Profit', '']) {
         siteConfig.taxStatusLabel = taxStatusLabel
         const { container, unmount } = render(<DonationPolicyPage />)
@@ -117,9 +124,10 @@ describe('Policy page rendering', () => {
   // The tax-deductibility sentence is a legal claim: a pre-501(c)(3)
   // organization (empty taxStatusLabel) must not make it.
   it('Donation Policy claims deductibility only with a tax status', () => {
-    const original = siteConfig.taxStatusLabel
+    const original = { taxStatusLabel: siteConfig.taxStatusLabel, pending: siteConfig.pending }
     try {
       siteConfig.taxStatusLabel = ''
+      siteConfig.pending = []
       const { container, unmount } = render(<DonationPolicyPage />)
       expect(container.textContent).not.toContain('qualified 501(c)(3)')
       expect(container.textContent).not.toContain('Donations are tax-deductible')
@@ -129,7 +137,7 @@ describe('Policy page rendering', () => {
       const { container: recognized } = render(<DonationPolicyPage />)
       expect(recognized.textContent).toContain('Donations are tax-deductible')
     } finally {
-      siteConfig.taxStatusLabel = original
+      Object.assign(siteConfig, original)
     }
   })
 

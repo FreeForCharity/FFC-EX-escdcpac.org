@@ -17,15 +17,18 @@ const page: HoldingPage = {
   openToOthers: false,
 }
 
-function policyText(label: string, holdingPage: HoldingPage | null) {
-  const config = siteConfig as { taxStatusLabel: string }
-  const before = config.taxStatusLabel
-  config.taxStatusLabel = label
+function policyText(
+  label: string,
+  holdingPage: HoldingPage | null,
+  pending: typeof siteConfig.pending = []
+) {
+  const before = { taxStatusLabel: siteConfig.taxStatusLabel, pending: siteConfig.pending }
+  Object.assign(siteConfig, { taxStatusLabel: label, pending })
   data.holdingPage = holdingPage
   try {
     return render(<DonationPolicy />).container.textContent
   } finally {
-    config.taxStatusLabel = before
+    Object.assign(siteConfig, before)
     data.holdingPage = null
   }
 }
@@ -38,6 +41,13 @@ describe('Donation policy tax status', () => {
 
   it("says recognition has not come yet on a charity's own site without the label", () => {
     expect(policyText('', null)).toContain('has not yet received IRS recognition')
+  })
+
+  it('claims neither way while the EIN is still pending', () => {
+    const text = policyText('', null, ['ein'])
+    expect(text).toContain('has not confirmed')
+    expect(text).not.toContain('is a qualified 501(c)(3)')
+    expect(text).not.toContain('has not yet received IRS recognition')
   })
 
   it('claims neither way on a holding page without the label', () => {
